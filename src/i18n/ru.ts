@@ -234,6 +234,8 @@ export const ru: Messages = {
   "editor.virtualNote":
     "Другие программы открывают этот порт по имени и сами выбирают скорость. Виртуальные порты принимают любые настройки.",
   "editor.baud": "{baud} бод",
+  "editor.baudLabel": "Скорость",
+  "editor.invalidBaud": "Введите целое число от 1 до 12 000 000 бод.",
   "editor.bits": "{bits} бит",
   "editor.noParity": "Без чётности",
   "editor.even": "Чёт",

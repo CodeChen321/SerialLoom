@@ -258,6 +258,8 @@ export const en = {
   "editor.hostPort": "host:port",
   "editor.virtualNote": "Other programs open this port by name and pick their own baud rate. Virtual ports accept any setting.",
   "editor.baud": "{baud} baud",
+  "editor.baudLabel": "Baud rate",
+  "editor.invalidBaud": "Enter a whole-number baud rate from 1 to 12,000,000.",
   "editor.bits": "{bits} bits",
   "editor.noParity": "No parity",
   "editor.even": "Even",

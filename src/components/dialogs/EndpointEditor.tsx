@@ -1,9 +1,11 @@
+import { useId } from "react";
 import { Trash } from "lucide-react";
 import { useStore } from "../../store";
 import { DEFAULT_SERIAL, type EndpointRequest, type SerialSettings } from "../../lib/types";
 import { useT } from "../../i18n";
+import { isValidBaudRate, MAX_BAUD_RATE } from "../../lib/serial";
 
-const BAUDS = [300, 1200, 2400, 4800, 9600, 19200, 38400, 57600, 115200, 230400, 460800, 921600];
+const BAUDS = [300, 1200, 2400, 4800, 9600, 19200, 38400, 57600, 115200, 230400, 460800, 921600, 1000000, 1500000, 2000000, 3000000];
 
 type Kind = EndpointRequest["kind"];
 
@@ -127,17 +129,31 @@ function SerialSettingsRow({
   indent: boolean;
 }) {
   const t = useT();
+  const baudId = useId();
+  const validBaud = isValidBaudRate(value.baudRate);
   const set = <K extends keyof SerialSettings>(k: K, v: SerialSettings[K]) => onChange({ ...value, [k]: v });
   return (
     <div className={indent ? "mt-2 pl-22" : "mt-2"}>
       <div className="flex flex-wrap gap-1.5">
-        <select className="input w-auto" value={value.baudRate} onChange={(e) => set("baudRate", Number(e.target.value))}>
-          {(BAUDS.includes(value.baudRate) ? BAUDS : [...BAUDS, value.baudRate]).map((b) => (
-            <option key={b} value={b}>
-              {t("editor.baud", { baud: b })}
-            </option>
-          ))}
-        </select>
+        <label className="flex items-center gap-2 text-xs text-ink-300">
+          {t("editor.baudLabel")}
+          <input
+            className="input w-36 font-mono"
+            type="number"
+            min={1}
+            max={MAX_BAUD_RATE}
+            step={1}
+            required
+            list={`${baudId}-options`}
+            value={value.baudRate || ""}
+            aria-invalid={!validBaud}
+            aria-describedby={!validBaud ? `${baudId}-error` : undefined}
+            onChange={(e) => set("baudRate", Number.isNaN(e.currentTarget.valueAsNumber) ? 0 : e.currentTarget.valueAsNumber)}
+          />
+          <datalist id={`${baudId}-options`}>
+            {BAUDS.map((b) => <option key={b} value={b} label={t("editor.baud", { baud: b })} />)}
+          </datalist>
+        </label>
         <select className="input w-auto" value={value.dataBits} onChange={(e) => set("dataBits", Number(e.target.value))}>
           {[8, 7, 6, 5].map((b) => (
             <option key={b} value={b}>
@@ -172,6 +188,11 @@ function SerialSettingsRow({
           <option value="software">XON/XOFF</option>
         </select>
       </div>
+      {!validBaud && (
+        <p id={`${baudId}-error`} role="alert" className="mt-1.5 text-xs text-rose-300">
+          {t("editor.invalidBaud")}
+        </p>
+      )}
     </div>
   );
 }

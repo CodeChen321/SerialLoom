@@ -7,6 +7,7 @@ import { useStore } from "../../store";
 import { api } from "../../lib/api";
 import { HUB_COLOR, HUB_KINDS, hubDescription, hubLabel, specTitle } from "../../lib/format";
 import { useT } from "../../i18n";
+import { hasValidBaudRate } from "../../lib/serial";
 import { HUB_ICON } from "../nodes/HubNode";
 import type { CreateHubRequest, EndpointRequest, HubKind } from "../../lib/types";
 
@@ -51,8 +52,10 @@ export function HubWizard({ preset, onClose }: { preset?: Partial<CreateHubReque
   const memberLabel = t(`wizard.${kind}.member`);
   const autoName = useMemo(() => t("wizard.autoName", { kind: hubLabel(kind), port: specTitle(master) }), [t, kind, master]);
   const virtualCount = [master, ...members].filter((e) => e.kind === "newVirtual").length;
+  const validBaud = [master, ...members].every(hasValidBaudRate);
 
   const submit = async () => {
+    if (!validBaud) return;
     const request: CreateHubRequest = {
       name: name.trim() || autoName,
       kind,
@@ -97,7 +100,7 @@ export function HubWizard({ preset, onClose }: { preset?: Partial<CreateHubReque
           <button className="btn-ghost" onClick={onClose}>
             {t("common.cancel")}
           </button>
-          <button className="btn-primary" onClick={submit} disabled={!!busy}>
+          <button className="btn-primary" onClick={submit} disabled={!!busy || !validBaud}>
             {busy ? t("common.working") : t(`wizard.${kind}.create`)}
           </button>
         </>

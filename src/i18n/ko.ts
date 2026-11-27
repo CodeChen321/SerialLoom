@@ -232,6 +232,8 @@ export const ko: Messages = {
   "editor.hostPort": "호스트:포트",
   "editor.virtualNote": "다른 프로그램은 이름으로 이 포트를 열고 보드레이트를 직접 고릅니다. 가상 포트는 어떤 설정이든 받아들입니다.",
   "editor.baud": "{baud} bps",
+  "editor.baudLabel": "전송 속도",
+  "editor.invalidBaud": "1~12,000,000 사이의 정수 전송 속도를 입력하세요.",
   "editor.bits": "{bits}비트",
   "editor.noParity": "패리티 없음",
   "editor.even": "짝수",

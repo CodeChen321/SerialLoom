@@ -228,6 +228,8 @@ export const zhCN: Messages = {
   "editor.hostPort": "主机:端口",
   "editor.virtualNote": "其他程序按名称打开此端口，并自行选择波特率。虚拟串口接受任何设置。",
   "editor.baud": "{baud} 波特",
+  "editor.baudLabel": "波特率",
+  "editor.invalidBaud": "请输入 1～12,000,000 之间的整数波特率。",
   "editor.bits": "{bits} 位",
   "editor.noParity": "无校验",
   "editor.even": "偶校验",

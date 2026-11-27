@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Cable, Copy, Plus, Stethoscope } from "lucide-react";
 import { Modal } from "./Modal";
 import { EndpointEditor, defaultFor } from "./EndpointEditor";
+import { hasValidBaudRate } from "../../lib/serial";
 import { useStore } from "../../store";
 import { api, errorText } from "../../lib/api";
 import type { EndpointRequest } from "../../lib/types";
@@ -173,9 +174,11 @@ export function AddMemberDialog({
   const t = useT();
   const hub = hubs.find((h) => h.spec.id === hubId);
   const [value, setValue] = useState<EndpointRequest>(preset ?? defaultFor("newVirtual"));
+  const validBaud = hasValidBaudRate(value);
   if (!hub) return null;
 
   const submit = async () => {
+    if (!validBaud) return;
     const label = value.kind === "newVirtual" ? adminNote() : t("addMember.adding");
     const ok = await run(label, () => api.addMember(hubId, value), t("addMember.added", { hub: hub.spec.name }));
     if (ok) onClose();
@@ -197,7 +200,7 @@ export function AddMemberDialog({
           <button className="btn-ghost" onClick={onClose}>
             {t("common.cancel")}
           </button>
-          <button className="btn-primary" onClick={submit} disabled={!!busy}>
+          <button className="btn-primary" onClick={submit} disabled={!!busy || !validBaud}>
             {busy ? t("common.working") : t("inspector.addEndpoint")}
           </button>
         </>
